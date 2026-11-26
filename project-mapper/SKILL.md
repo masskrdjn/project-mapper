@@ -26,7 +26,7 @@ Read the [diagram catalog](references/diagram-catalog.md) before choosing a Merm
 
 Produce one to five diagrams per request, with about 15 nodes or fewer per diagram. Use one diagram when the topic fits and split by subsystem when needed. Use one Markdown file per topic, named in lowercase ASCII `kebab-case` without accents or spaces (such as `architecture.md` or `sign-in-flow.md`), following this structure:
 
-```markdown
+````markdown
 # <Topic title>
 
 <2 to 4 sentences explaining the main elements and relationships.>
@@ -40,7 +40,7 @@ Produce one to five diagrams per request, with about 15 nodes or fewer per diagr
 ## Sources
 
 - `path/from/project/root.ext`
-```
+````
 
 Follow these diagram rules:
 
