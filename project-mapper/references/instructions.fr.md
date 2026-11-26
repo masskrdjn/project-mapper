@@ -1,9 +1,6 @@
----
-name: cartographe
-description: Documente visuellement tout ou partie d’un projet à partir de ses sources, sous forme de diagrammes Mermaid dans des fichiers Markdown. À utiliser pour une vue d’ensemble, un schéma d’architecture ou de données, une carte des dépendances ou le diagramme d’un flux.
----
+# Project Mapper — instructions en français
 
-# Cartographe
+[English instructions](../SKILL.md)
 
 ## Délimiter la demande
 
@@ -18,12 +15,14 @@ Identifie le périmètre demandé (projet, dossier, module ou flux) et le dossie
 
 ## Choisir et écrire les diagrammes
 
-Lis le [catalogue des diagrammes](references/diagram-catalog.md) avant de choisir le type Mermaid. Résous ce lien depuis le dossier contenant le `SKILL.md` chargé, y compris en installation globale. Le projet cible détermine uniquement les chemins des sources et des livrables.
+Lis le [catalogue des diagrammes](diagram-catalog.fr.md) avant de choisir le type Mermaid. Résous ce lien depuis le dossier contenant ces instructions, y compris en installation globale. Le projet cible détermine uniquement les chemins des sources et des livrables.
 
 Produis de 1 à 5 diagrammes par demande, avec environ 15 nœuds au plus par diagramme. Utilise un seul diagramme pour un sujet qui tient dans cette limite. Découpe par sous-système si nécessaire. Rédige dans la langue de la demande. Consacre un fichier Markdown par sujet, par exemple `architecture.md`, avec les éléments suivants.
 
 - Un titre et 2 à 4 phrases expliquant les éléments et les liens essentiels.
 - Un bloc clôturé `mermaid` et, si la forme ou la couleur encode une information, une légende. Double chaque indication de couleur par un libellé ou une forme.
+- Donne aux nœuds et aux flèches des libellés courts et précis. Si le nom d’un composant prête à confusion, conserve son nom dans les sources et précise le rôle vérifié dans le code. Nomme l’opération sur chaque flèche et précise le mode ou la condition si cela change son sens.
+- Si les croisements de flèches ou les libellés répétés rendent le chemin principal difficile à suivre, répartis les éléments par sous-système ou par flux. Explique dans le texte les relations secondaires utiles au périmètre demandé.
 - Les chemins des sources effectivement consultées, relatifs à la racine du projet.
 
 Limite les écritures persistantes au dossier de sortie. Préserve les sources et la configuration du projet, même si elles se trouvent dans ce dossier. Vérifie que les chemins résolus des fichiers à écrire restent dans la sortie, y compris en présence de liens ou de jonctions.
@@ -45,7 +44,7 @@ PowerShell (`$fichier` contient le chemin du Markdown) :
 ```powershell
 $tmp = $null
 try {
-    $tmp = (New-Item -ItemType Directory -Path (Join-Path ([IO.Path]::GetTempPath()) ("cartographe-" + [guid]::NewGuid())) -ErrorAction Stop).FullName
+    $tmp = (New-Item -ItemType Directory -Path (Join-Path ([IO.Path]::GetTempPath()) ("project-mapper-" + [guid]::NewGuid())) -ErrorAction Stop).FullName
     # Vérifier que $tmp est hors du dépôt avant de lancer le rendu.
     mmdc -i $fichier -o (Join-Path $tmp 'out.md')
     $codeRendu = $LASTEXITCODE

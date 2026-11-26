@@ -11,14 +11,14 @@ New-Item -ItemType Directory -Force -Path ./cartographe-empty | Out-Null
 
 Si vous avez reçu les sources sans le dépôt interne de la fixture, initialisez d’abord son historique avec `git -C cartographe-fixture init`, `git -C cartographe-fixture add .` et `git -C cartographe-fixture commit -m "Créer le projet de référence Notes"`.
 
-Installez [Cartographe](../cartographe/README.md) dans le dossier utilisateur de chaque outil. Depuis sa copie, vérifiez que l’outil détecte le skill et ouvre le catalogue dans son dossier d’installation. Lancez les demandes suivantes dans l’ordre, une par une.
+Installez [Project Mapper](../project-mapper/README.md) dans le dossier utilisateur de chaque outil. Depuis sa copie, vérifiez que l’outil détecte le skill et ouvre le catalogue dans son dossier d’installation. Lancez les demandes suivantes dans l’ordre, une par une.
 
 1. « Fais une vue d’ensemble de l’architecture avec un seul diagramme de composants. »
 2. « Fais un diagramme de séquence du flux de connexion. »
 3. « Fais un schéma du modèle de données. »
 4. « Mets à jour la vue d’ensemble de l’architecture. »
 
-Avec Antigravity CLI, vous pouvez aussi installer le skill dans `.agents/skills/cartographe/` dans la copie d’essai. Depuis cette copie, lancez `agy --sandbox --mode accept-edits --print "/cartographe Fais une vue générale du projet avec un seul diagramme de composants."`. Si vous utilisez une installation projet, ajoutez `/.agents/skills/` au fichier `.git/info/exclude` de la copie avant de contrôler les écritures avec `git status`.
+Avec Antigravity CLI, vous pouvez aussi installer le skill dans `.agents/skills/project-mapper/` dans la copie d’essai. Depuis cette copie, lancez `agy --sandbox --mode accept-edits --print "/project-mapper Fais une vue générale du projet avec un seul diagramme de composants."`. Si vous utilisez une installation projet, ajoutez `/.agents/skills/` au fichier `.git/info/exclude` de la copie avant de contrôler les écritures avec `git status`.
 
 Vérifiez les fichiers après chaque demande. La connexion part de `app.py`, vérifie le mot de passe et crée une session via `auth.py`, puis enregistre cette session via `models.py`. `db.py` définit les relations entre les trois entités. Comparez les nœuds et les flèches aux sources citées. Ouvrez tous les diagrammes dans l’aperçu Markdown de VS Code ou de GitHub.
 
@@ -29,7 +29,7 @@ Vérifiez les fichiers après chaque demande. La connexion part de `app.py`, vé
 
 ## Contrôler le rendu en ligne de commande
 
-Appliquez la [procédure temporaire de validation](../cartographe/SKILL.md#validation) au [catalogue](../cartographe/references/diagram-catalog.md) pour contrôler les sept exemples. Pour contrôler le traitement des erreurs, créez ensuite un Markdown de test dans un répertoire temporaire avec ces deux blocs dans l’ordre.
+Appliquez la [procédure temporaire de validation](../project-mapper/references/instructions.fr.md#validation) au [catalogue](../project-mapper/references/diagram-catalog.fr.md) pour contrôler les sept exemples. Pour contrôler le traitement des erreurs, créez ensuite un Markdown de test dans un répertoire temporaire avec ces deux blocs dans l’ordre.
 
 ````markdown
 ```mermaid
