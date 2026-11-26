@@ -6,7 +6,7 @@ Project Mapper transforme les sources d’un projet en diagrammes Mermaid dans d
 
 ## Choisir un emplacement
 
-Les chemins projet sont relatifs à sa racine. Dans chaque chemin du tableau, le dossier final `project-mapper/` doit contenir [SKILL.md](SKILL.md) et le [catalogue](references/diagram-catalog.fr.md).
+Les chemins projet sont relatifs à sa racine. Dans chaque chemin du tableau, le dossier final `project-mapper/` doit contenir [SKILL.md](SKILL.md) et le dossier `references/` ([catalogue](references/diagram-catalog.md) et [validation](references/validation.md)).
 
 | Outil | Prise en charge | Dossier utilisateur | Dossier projet | Dossiers partagés | Frontmatter | Fichier de règles | Source |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -55,4 +55,4 @@ Si votre installation utilise encore l’ancien dossier `cartographe`, remplacez
 - **GitLab** affiche les blocs Mermaid en Markdown. La documentation actuelle indique Mermaid 12. [GitLab Markdown](https://docs.gitlab.com/user/markdown/#mermaid)
 - **VS Code** intègre le rendu dans son aperçu Markdown depuis la version 1.121. Pour une version antérieure, l’extension Markdown Preview Mermaid Support peut fournir cet aperçu. [Dépôt de l’extension](https://github.com/mjbvz/vscode-markdown-mermaid)
 
-La génération fonctionne sans Node.js. La [validation facultative](references/instructions.fr.md#validation) utilise `mmdc` s’il est installé ou `@mermaid-js/mermaid-cli@12.2.0` via `npx` avec votre accord. Les fichiers du rendu de contrôle sont temporaires. Si le moteur est indisponible, Project Mapper effectue une relecture et indique « rendu non vérifié ». [Versions de Mermaid CLI](https://github.com/mermaid-js/mermaid-cli/releases)
+La génération fonctionne sans Node.js. La [validation facultative](references/validation.md) utilise `mmdc` s’il est installé ou `@mermaid-js/mermaid-cli@12.2.0` via `npx` avec votre accord. Les fichiers du rendu de contrôle sont temporaires. Si le moteur est indisponible, Project Mapper effectue une relecture et indique « rendu non vérifié ». [Versions de Mermaid CLI](https://github.com/mermaid-js/mermaid-cli/releases)

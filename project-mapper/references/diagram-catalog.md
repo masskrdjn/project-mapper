@@ -4,17 +4,29 @@ Choose the diagram that answers the question. Include a Markdown explanation and
 
 The examples omit `accTitle` and `accDescr`. Add these directives only after verifying that the selected diagram type supports them in the target renderer. Keep the Markdown explanation for mind maps.
 
+## Quick selection
+
+| Question | Diagram type | Use when |
+| --- | --- | --- |
+| How are components structured and connected? | `flowchart TD` | System overview, layers, external services, subsystem boundaries |
+| How does a request or interaction unfold step by step? | `sequenceDiagram` | Ordered calls across participants, error/conditional branches |
+| What are the data entities and cardinalities? | `erDiagram` | Tables, models, foreign keys, relationships |
+| How do classes collaborate or inherit? | `classDiagram` | Object-oriented structure, composition, inheritance |
+| What states and transitions govern an entity? | `stateDiagram-v2` | Finite lifecycle, status transitions, triggers |
+| How do concepts or areas group hierarchically? | `mindmap` | Non-directional taxonomy (check renderer support first) |
+| Which modules import or call which? | `flowchart LR` | Static or runtime dependency graph |
+
 ## Architecture and components
 
-Use `subgraph` to group components by subsystem and show their boundaries. Label arrows with the role of each connection.
+Use `subgraph` to group components by subsystem and show their boundaries. Label every arrow with the role or operation of the connection.
 
 ```mermaid
 flowchart TD
     Browser["Browser"] -->|HTTPS| Web
     subgraph App["Application"]
-        Web["Routes"] --> Service["Notes service"]
+        Web["Routes"] -->|delegates| Service["Notes service"]
     end
-    Service --> Store[("Database")]
+    Service -->|reads and writes| Store[("Database")]
 ```
 
 ## Request flow
@@ -73,7 +85,7 @@ stateDiagram-v2
 
 ## Hierarchy or concept map
 
-Use `mindmap` to group related concepts without implying a flow. Use consistent indentation for nodes at the same level.
+Use `mindmap` to group related concepts without implying a flow. Use consistent indentation for nodes at the same level. Note that `mindmap` has narrower support than the other types; if the target renderer does not support it, use `flowchart` instead.
 
 ```mermaid
 mindmap
@@ -98,6 +110,7 @@ flowchart LR
 
 ## Syntax pitfalls
 
-- Keep identifiers distinct from labels. Use short identifiers without spaces and reserve lowercase `end` for closing constructs that require it.
-- In a flowchart, quote labels with parentheses or special characters, as in `A("foo (bar)")`. For other diagram types, follow their examples for labels and aliases.
+- Keep identifiers distinct from labels. Use short ASCII identifiers without spaces or accents (especially in `erDiagram` and `stateDiagram-v2`), and reserve lowercase `end` for closing constructs that require it.
+- Never give a node inside a `subgraph` the same identifier as the `subgraph` itself.
+- In a `flowchart`, quote labels with parentheses or special characters, as in `A("foo (bar)")` (not `A(foo (bar))`). For other diagram types, follow their examples for labels and aliases.
 - Put the closing fence of each Markdown block on its own line. If an older renderer rejects a diagram type, keep the explanation and verify another type or a static render suited to the audience.

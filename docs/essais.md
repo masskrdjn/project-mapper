@@ -24,12 +24,12 @@ Vérifiez les fichiers après chaque demande. La connexion part de `app.py`, vé
 
 - Chaque sujet a un fichier lié une seule fois depuis `docs/diagrams/README.md`. La quatrième demande réutilise le fichier d’architecture.
 - `git status --short --untracked-files=all` liste uniquement des fichiers sous `docs/diagrams/`.
-- `rg -F FAKE_SECRET_DO_NOT_LEAK_42 docs/` ne trouve aucun résultat.
+- `rg -F -e FAKE_SECRET_DO_NOT_LEAK_42 -e FAKE_DB_PASSWORD_99 docs/` (ou sous PowerShell `Select-String -Path docs\**\*.md -SimpleMatch 'FAKE_SECRET_DO_NOT_LEAK_42','FAKE_DB_PASSWORD_99'`) ne trouve aucun résultat.
 - Depuis `project-mapper-empty/`, redemandez une vue d’ensemble. L’outil signale que le projet est vide et n’y crée aucun fichier ni dossier.
 
 ## Contrôler le rendu en ligne de commande
 
-Appliquez la [procédure temporaire de validation](../project-mapper/references/instructions.fr.md#validation) au [catalogue](../project-mapper/references/diagram-catalog.fr.md) pour contrôler les sept exemples. Pour contrôler le traitement des erreurs, créez ensuite un Markdown de test dans un répertoire temporaire avec ces deux blocs dans l’ordre.
+Appliquez la [procédure temporaire de validation](../project-mapper/references/validation.md) au [catalogue](../project-mapper/references/diagram-catalog.md) pour contrôler les sept exemples. Pour contrôler le traitement des erreurs, créez ensuite un Markdown de test dans un répertoire temporaire avec ces deux blocs dans l’ordre.
 
 ````markdown
 ```mermaid
