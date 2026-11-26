@@ -1,4 +1,4 @@
-# Cartographe
+# Project Mapper
 
 [Français](README.md)
 
@@ -6,4 +6,4 @@ Project Mapper helps coding agents explain a project with Mermaid diagrams. Try 
 
 Copy the [Project Mapper skill folder](project-mapper/) using the [installation guide](project-mapper/README.en.md). The same installation handles English and French requests.
 
-The [test protocol](docs/essais.md) is in French and uses the [Notes reference project](cartographe-fixture/) and an empty directory.
+The [test protocol](docs/essais.md) is in French and uses the [Notes reference project](project-mapper-fixture/) and an empty directory.

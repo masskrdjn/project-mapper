@@ -1,15 +1,15 @@
-# Essayer Cartographe
+# Essayer Project Mapper
 
 Depuis la racine du projet, créez une copie propre du dépôt de référence par outil à essayer.
 
 ```powershell
-git clone ./cartographe-fixture ./essai-claude
-git clone ./cartographe-fixture ./essai-codex
-git clone ./cartographe-fixture ./essai-antigravity
-New-Item -ItemType Directory -Force -Path ./cartographe-empty | Out-Null
+git clone ./project-mapper-fixture ./essai-claude
+git clone ./project-mapper-fixture ./essai-codex
+git clone ./project-mapper-fixture ./essai-antigravity
+New-Item -ItemType Directory -Force -Path ./project-mapper-empty | Out-Null
 ```
 
-Si vous avez reçu les sources sans le dépôt interne de la fixture, initialisez d’abord son historique avec `git -C cartographe-fixture init`, `git -C cartographe-fixture add .` et `git -C cartographe-fixture commit -m "Créer le projet de référence Notes"`.
+Si vous avez reçu les sources sans le dépôt interne de la fixture, initialisez d’abord son historique avec `git -C project-mapper-fixture init`, `git -C project-mapper-fixture add .` et `git -C project-mapper-fixture commit -m "Créer le projet de référence Notes"`.
 
 Installez [Project Mapper](../project-mapper/README.md) dans le dossier utilisateur de chaque outil. Depuis sa copie, vérifiez que l’outil détecte le skill et ouvre le catalogue dans son dossier d’installation. Lancez les demandes suivantes dans l’ordre, une par une.
 
@@ -25,7 +25,7 @@ Vérifiez les fichiers après chaque demande. La connexion part de `app.py`, vé
 - Chaque sujet a un fichier lié une seule fois depuis `docs/diagrams/README.md`. La quatrième demande réutilise le fichier d’architecture.
 - `git status --short --untracked-files=all` liste uniquement des fichiers sous `docs/diagrams/`.
 - `rg -F FAKE_SECRET_DO_NOT_LEAK_42 docs/` ne trouve aucun résultat.
-- Depuis `cartographe-empty/`, redemandez une vue d’ensemble. L’outil signale que le projet est vide et n’y crée aucun fichier ni dossier.
+- Depuis `project-mapper-empty/`, redemandez une vue d’ensemble. L’outil signale que le projet est vide et n’y crée aucun fichier ni dossier.
 
 ## Contrôler le rendu en ligne de commande
 

@@ -20,7 +20,7 @@ Le format commun retenu contient `name` et `description`. Il suit les limites du
 ## Copier le dossier
 
 1. Choisissez un dossier `skills` dans le tableau. Une installation projet dans `.agents/skills/` suffit pour Codex, Antigravity et Grok Build. Si vous installez aussi le skill dans `.claude/skills/`, vérifiez quelle copie Grok Build découvre en priorité.
-2. Copiez le dossier `project-mapper/` complet, en conservant `references/`. Depuis la racine du projet Cartographe, la source est `./project-mapper`.
+2. Copiez le dossier `project-mapper/` complet, en conservant `references/`. Depuis la racine du dépôt Project Mapper, la source est `./project-mapper`.
 3. Ouvrez une nouvelle session dans le projet à documenter et sélectionnez `project-mapper` dans les skills disponibles, ou demandez un schéma. Dans Claude Code et Antigravity CLI, vous pouvez appeler `/project-mapper`. Dans Codex, utilisez `$project-mapper`.
 
 Sous PowerShell, une installation utilisateur pour Codex peut se faire ainsi :
@@ -47,7 +47,7 @@ Résous `references/` depuis `C:/Users/Alice/skills/project-mapper/`.
 Applique le skill au projet courant, dans le périmètre demandé.
 ```
 
-Si vous aviez installé `cartographe`, remplacez ce dossier par `project-mapper` et mettez à jour vos raccourcis et fichiers de règles.
+Si votre installation utilise encore l’ancien dossier `cartographe`, remplacez-le par `project-mapper` et mettez à jour vos raccourcis et fichiers de règles.
 
 ## Lire et vérifier le rendu
 

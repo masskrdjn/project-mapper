@@ -25,7 +25,7 @@ Copy-Item -LiteralPath './project-mapper' -Destination $skillsDir -Recurse
 
 On a POSIX shell, use `mkdir -p ~/.agents/skills && cp -R ./project-mapper ~/.agents/skills/`. You can also link the entire folder with `ln -s /absolute/path/to/project-mapper ~/.agents/skills/project-mapper`.
 
-If you previously installed `cartographe`, replace that installed folder with `project-mapper` and update any shortcuts and rule-file paths.
+If your installation still uses the former `cartographe` folder, replace it with `project-mapper` and update any shortcuts and rule-file paths.
 
 ## Use the skill
 
